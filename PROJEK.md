@@ -262,11 +262,11 @@ Berikut urutan langkah demo terpadu berdurasi sekitar **5–7 menit** untuk memp
 
 ### Langkah 2 — Membuat Tugas Esai & Rubrik Fotosintesis (1 menit)
 1. Klik **Buat Tugas Baru** (`/guru/tugas/baru`).
-2. Isi judul tugas **Uji Pemahaman Konsep Fotosintesis**, mata pelajaran **Biologi Kelas X**, nilai maksimum `100`, dan soal esai dari sheet `Soal dan Rubrik` pada file `samples/contoh_fotosintesis_30_siswa.xlsx`.
+2. Isi judul tugas **Uji Pemahaman Konsep Fotosintesis**, mata pelajaran **Biologi Kelas X**, nilai maksimum `100`, dan soal esai dari sheet `Soal dan Rubrik` pada file `samples/contoh_fotosintesis_jawaban_siswa.xlsx`.
 3. Tambahkan 3 kriteria rubrik beserta bobotnya (`Definisi Proses Fotosintesis` 35%, `Bahan Baku dan Hasil` 35%, `Tempat Terjadinya dan Peran Klorofil` 30%) dengan poin kunci berupa kalimat utuh per baris sesuai sheet `Soal dan Rubrik`, lalu simpan tugas.
 
 ### Langkah 3 — Unggah Jawaban 30 Siswa & Penilaian Otomatis (1 menit)
-1. Pada halaman detail tugas, unggah file `samples/contoh_fotosintesis_30_siswa.xlsx` melalui zona unggah Excel (30 jawaban siswa langsung masuk).
+1. Pada halaman detail tugas, unggah file `samples/contoh_fotosintesis_jawaban_siswa.xlsx` melalui zona unggah Excel (30 jawaban siswa langsung masuk).
 2. Klik **Nilai Semua Jawaban**. Tunjukkan bilah progres penilaian dan pemotongan kuota esai secara *real-time*.
 
 ### Langkah 4 — Analisis Nilai, Feedback Poin Kunci, Kemiripan, & Revisi Guru (1,5 menit)
@@ -274,12 +274,12 @@ Berikut urutan langkah demo terpadu berdurasi sekitar **5–7 menit** untuk memp
    - Siswa 1–10 (jawaban lengkap) memperoleh nilai tinggi (rata-rata hasil uji pada data contoh: **99,17**).
    - Siswa 27–30 (jawaban melenceng) memperoleh nilai **0,00**.
 2. Klik salah satu siswa dengan jawaban sebagian (misalnya siswa nomor 11–26) untuk membuka rincian kriteria (`Terpenuhi`, `Sebagian`, `Tidak Ada`) dan tunjukkan **feedback otomatis** yang secara spesifik menyebutkan poin kunci yang belum dijelaskan siswa.
-3. Tunjukkan panel **Peringatan Kemiripan Jawaban** yang mendeteksi pasangan **Bagas Setiawan** dan **Dimas Arya Putra** (kemiripan semantik `0.9469` $\ge 0.92$).
+3. Tunjukkan panel **Peringatan Kemiripan Jawaban** yang mendeteksi pasangan **Bagas Setiawan** (baris 6) dan **Dimas Arya Putra** (baris 7) — pada dataset contoh, jawaban keduanya memang sengaja dibuat sangat mirip untuk menguji fitur deteksi kemiripan (kemiripan semantik `0.9469` $\ge 0.92$).
 4. Ubah nilai salah satu siswa melalui fitur **Revisi Nilai Guru** dan simpan — jelaskan bahwa setiap revisi otomatis tersimpan sebagai sampel latih di `training_samples`. Klik **Ekspor Hasil Excel** untuk mengunduh rekap nilai.
 
 ### Langkah 5 — Pelatihan Model Custom "Biologi Kelas 10" (1,5 menit)
 1. Buka menu **Model Custom** (`/guru/model-custom`), buat model baru bernama **Biologi Kelas 10**, dan centang tugas **Fotosintesis** sebagai sumber data latih.
-2. Unggah sheet `Jawaban Siswa` (kolom `nama_siswa`, `jawaban`, `nilai`) dari `samples/contoh_fotosintesis_30_siswa.xlsx` melalui tombol **Unggah Excel Sampel Latih** (30 sampel latih), lalu klik **Latih Model Sekarang** (mode default **Kalibrasi** selesai dalam ~6 detik).
+2. Unggah file `samples/contoh_fotosintesis_nilai_guru.xlsx` (sheet `Data Latih` berisi kolom `nama_siswa`, `jawaban`, `nilai`) melalui zona **Unggah File Excel Nilai Guru (.xlsx)** (30 sampel latih), lalu klik **Latih Model Sekarang** (mode default **Kalibrasi** selesai dalam ~6 detik).
 3. Tunjukkan kartu **Riwayat Versi & Metrik Evaluasi (5-Fold Cross-Validation)**. Sebagai **hasil uji pada data contoh**:
    - **MAE 5-Fold CV** turun dari **15,68** (Model Bawaan) menjadi **6,40** (Model Custom mode Kalibrasi).
    - **Korelasi Pearson 5-Fold CV** meningkat dari **0,8656** menjadi **0,9577**, memperbaiki penilaian kelompok jawaban "sebagian" agar sesuai standar koreksi guru.

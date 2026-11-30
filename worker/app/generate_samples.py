@@ -2,7 +2,7 @@ import os
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 
-OUT_DIR = "/out_samples"
+OUT_DIR = os.environ.get("OUT_DIR", "/out_samples")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
@@ -205,33 +205,63 @@ style_header(ws_sub, [("nama_siswa", 26), ("jawaban", 90), ("nilai", 14)])
 for name, ans, score in students_data:
     ws_sub.append([name, ans, score])
 
+soal_rubrik_rows = [
+    ["Judul Tugas", "Uji Pemahaman Konsep Fotosintesis"],
+    ["Mata Pelajaran", "Biologi Kelas X"],
+    [
+        "Teks Soal",
+        "Jelaskan secara lengkap apa yang dimaksud dengan proses fotosintesis pada tumbuhan hijau, sebutkan bahan baku serta hasil akhirnya, dan jelaskan di mana proses tersebut berlangsung beserta peran pigmen yang terlibat!"
+    ],
+    ["Nilai Maksimal", 100],
+    [
+        "Kriteria 1 (Bobot 35) - Definisi Proses Fotosintesis",
+        "Fotosintesis adalah proses pembuatan atau pembentukan makanan berupa glukosa oleh tumbuhan hijau.\nTumbuhan hijau menggunakan bantuan energi cahaya matahari."
+    ],
+    [
+        "Kriteria 2 (Bobot 35) - Bahan Baku dan Hasil",
+        "Tumbuhan membutuhkan bahan baku berupa karbon dioksida (CO2) dan air (H2O).\nReaksi ini menghasilkan glukosa dan gas oksigen (O2)."
+    ],
+    [
+        "Kriteria 3 (Bobot 30) - Tempat Terjadinya dan Peran Klorofil",
+        "Reaksi berlangsung di dalam organel kloroplas pada daun.\nDaun memiliki pigmen klorofil untuk menangkap atau menyerap cahaya matahari."
+    ],
+]
+
 # Sheet 2: Info Tugas & Rubrik (Panduan bagi Guru saat membuat tugas contoh)
 ws_info = wb3.create_sheet(title="Soal dan Rubrik")
 style_header(ws_info, [("Komponen", 28), ("Isi / Keterangan", 95)])
-ws_info.append(["Judul Tugas", "Uji Pemahaman Konsep Fotosintesis"])
-ws_info.append(["Mata Pelajaran", "Biologi Kelas X"])
-ws_info.append([
-    "Teks Soal",
-    "Jelaskan secara lengkap apa yang dimaksud dengan proses fotosintesis pada tumbuhan hijau, sebutkan bahan baku serta hasil akhirnya, dan jelaskan di mana proses tersebut berlangsung beserta peran pigmen yang terlibat!"
-])
-ws_info.append(["Nilai Maksimal", 100])
-ws_info.append([
-    "Kriteria 1 (Bobot 35) - Definisi Proses Fotosintesis",
-    "Fotosintesis adalah proses pembuatan atau pembentukan makanan berupa glukosa oleh tumbuhan hijau.\nTumbuhan hijau menggunakan bantuan energi cahaya matahari."
-])
-ws_info.append([
-    "Kriteria 2 (Bobot 35) - Bahan Baku dan Hasil",
-    "Tumbuhan membutuhkan bahan baku berupa karbon dioksida (CO2) dan air (H2O).\nReaksi ini menghasilkan glukosa dan gas oksigen (O2)."
-])
-ws_info.append([
-    "Kriteria 3 (Bobot 30) - Tempat Terjadinya dan Peran Klorofil",
-    "Reaksi berlangsung di dalam organel kloroplas pada daun.\nDaun memiliki pigmen klorofil untuk menangkap atau menyerap cahaya matahari."
-])
+for row in soal_rubrik_rows:
+    ws_info.append(row)
 ws_info.append([
     "Catatan Uji Kemiripan",
     "Jawaban Bagas Setiawan (baris 6) dan Dimas Arya Putra (baris 7) sengaja dibuat sangat mirip untuk menguji fitur deteksi kemiripan."
 ])
 
 wb3.save(os.path.join(OUT_DIR, "contoh_fotosintesis_30_siswa.xlsx"))
+
+# 4. File Demo Jawaban Siswa (30 siswa, tanpa kolom nilai, tanpa baris catatan uji kemiripan)
+wb4 = openpyxl.Workbook()
+ws4_sub = wb4.active
+ws4_sub.title = "Jawaban Siswa"
+style_header(ws4_sub, [("nama_siswa", 26), ("jawaban", 90)])
+for name, ans, _ in students_data:
+    ws4_sub.append([name, ans])
+
+ws4_info = wb4.create_sheet(title="Soal dan Rubrik")
+style_header(ws4_info, [("Komponen", 28), ("Isi / Keterangan", 95)])
+for row in soal_rubrik_rows:
+    ws4_info.append(row)
+
+wb4.save(os.path.join(OUT_DIR, "contoh_fotosintesis_jawaban_siswa.xlsx"))
+
+# 5. File Demo Data Latih Nilai Guru (30 siswa, format sama dengan template_data_latih.xlsx)
+wb5 = openpyxl.Workbook()
+ws5 = wb5.active
+ws5.title = "Data Latih"
+style_header(ws5, [("nama_siswa", 28), ("jawaban", 80), ("nilai", 14)])
+for name, ans, score in students_data:
+    ws5.append([name, ans, score])
+
+wb5.save(os.path.join(OUT_DIR, "contoh_fotosintesis_nilai_guru.xlsx"))
 print("Successfully generated Excel files in", OUT_DIR)
 
