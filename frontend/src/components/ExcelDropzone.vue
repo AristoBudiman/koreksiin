@@ -41,10 +41,16 @@
 
         <div v-if="!selectedFile" class="space-y-1">
           <p class="text-sm font-bold">
-            Seret &amp; lepas file Excel (<code class="text-brand-700 dark:text-brand-400">.xlsx</code>) di sini, atau klik untuk memilih
+            <template v-if="label">{{ label }}</template>
+            <template v-else>
+              Seret &amp; lepas file Excel (<code class="text-brand-700 dark:text-brand-400">.xlsx</code>) di sini, atau klik untuk memilih
+            </template>
           </p>
           <p class="text-xs text-ink-muted">
-            Kolom wajib: <code class="font-semibold">nama_siswa</code> dan <code class="font-semibold">jawaban</code> (panjang jawaban tidak dibatasi)
+            <template v-if="hint">{{ hint }}</template>
+            <template v-else>
+              Kolom wajib: <code class="font-semibold">nama_siswa</code> dan <code class="font-semibold">jawaban</code> (panjang jawaban tidak dibatasi)
+            </template>
           </p>
         </div>
 
@@ -143,11 +149,24 @@ import { useToastStore } from '@/stores/toast'
 const props = defineProps({
   assignmentId: {
     type: [Number, String],
-    required: true
+    required: false,
+    default: null
+  },
+  selectOnly: {
+    type: Boolean,
+    default: false
+  },
+  label: {
+    type: String,
+    default: ''
+  },
+  hint: {
+    type: String,
+    default: ''
   }
 })
 
-const emit = defineEmits(['uploaded'])
+const emit = defineEmits(['uploaded', 'file-selected'])
 const toastStore = useToastStore()
 
 const fileInput = ref(null)
@@ -192,6 +211,12 @@ async function handleFile(file) {
 
   if (!file.name.toLowerCase().endsWith('.xlsx')) {
     errorMsg.value = 'Format file harus berupa dokumen Excel (.xlsx).'
+    return
+  }
+
+  if (props.selectOnly) {
+    emit('file-selected', file)
+    resetFile()
     return
   }
 

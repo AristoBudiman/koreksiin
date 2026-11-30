@@ -81,6 +81,7 @@
               Unggah File Excel Nilai Guru (.xlsx) untuk Tugas Ini
             </label>
             <ExcelDropzone
+              select-only
               accept=".xlsx"
               label="Tarik & lepas file Excel nilai latih (.xlsx) atau klik untuk memilih"
               hint="Kolom wajib: nama_siswa, jawaban, nilai"
