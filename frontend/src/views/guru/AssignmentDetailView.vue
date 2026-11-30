@@ -1010,7 +1010,15 @@ async function handleExportExcel() {
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `hasil_koreksi_${assignment.value.id}.xlsx`
+    const safeTitle = (assignment.value.title || `Tugas ${assignment.value.id}`)
+      .replace(/[/\\:*?"<>|]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 60)
+      .trim() || `Tugas ${assignment.value.id}`
+    const now = new Date()
+    const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    a.download = `Hasil Koreksi - ${safeTitle} - ${dateStr}.xlsx`
     document.body.appendChild(a)
     a.click()
     a.remove()

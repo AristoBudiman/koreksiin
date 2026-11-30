@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -1212,10 +1213,36 @@ func (h *AssignmentHandler) ExportResultsExcel(c *gin.Context) {
 	lastCol, _ := excelize.ColumnNumberToName(len(headers))
 	_ = f.SetColWidth(sheet, "F", lastCol, 32)
 
-	filename := fmt.Sprintf("hasil_koreksi_tugas_%d.xlsx", assignmentID)
-	c.Header("Content-Disposition", "attachment; filename="+filename)
+	safeTitle := sanitizeExportTitle(title, fmt.Sprintf("Tugas %d", assignmentID))
+	dateStr := time.Now().Format("2006-01-02")
+	filename := fmt.Sprintf("Hasil Koreksi - %s - %s.xlsx", safeTitle, dateStr)
+	encodedFilename := url.PathEscape(filename)
+	c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s\"; filename*=UTF-8''%s", filename, encodedFilename))
 	c.Header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 	_ = f.Write(c.Writer)
+}
+
+func sanitizeExportTitle(title, fallback string) string {
+	replacer := strings.NewReplacer(
+		"/", "",
+		"\\", "",
+		":", "",
+		"*", "",
+		"?", "",
+		"\"", "",
+		"<", "",
+		">", "",
+		"|", "",
+	)
+	cleaned := strings.Join(strings.Fields(replacer.Replace(title)), " ")
+	runes := []rune(cleaned)
+	if len(runes) > 60 {
+		cleaned = strings.TrimSpace(string(runes[:60]))
+	}
+	if cleaned == "" {
+		return fallback
+	}
+	return cleaned
 }
 
 func formatCriterionStatusText(st string) string {
