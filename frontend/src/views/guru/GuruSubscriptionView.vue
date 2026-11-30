@@ -155,8 +155,10 @@
         <div
           v-for="plan in plans"
           :key="plan.code"
-          class="card-paper p-5 flex flex-col justify-between space-y-5 transition-all duration-200 hover:-translate-y-1 hover:border-brand-500 hover:shadow-paperHover"
-          :class="plan.code === 'monthly' ? 'border-2 border-brand-500 ring-4 ring-brand-500/10' : ''"
+          class="card-paper p-5 flex flex-col justify-between space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-paperHover"
+          :class="isHighlighted(plan) ? 'border-2 border-brand-500 ring-4 ring-brand-500/10' : ''"
+          @mouseenter="hoveredPlan = plan.code"
+          @mouseleave="hoveredPlan = null"
         >
           <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-2">
@@ -234,7 +236,7 @@
               <button
                 type="button"
                 class="w-full disabled:opacity-50 disabled:cursor-not-allowed"
-                :class="plan.code === 'monthly' ? 'btn-primary' : 'btn-secondary'"
+                :class="isHighlighted(plan) ? 'btn-primary' : 'btn-secondary'"
                 :disabled="checkingOutCode === plan.code || getPlanActionState(plan).disabled"
                 @click="openCheckoutPreview(plan)"
               >
@@ -442,6 +444,11 @@ const checkingOutCode = ref('')
 const cancellingId = ref(null)
 const previewPlan = ref(null)
 const snapReady = ref(false)
+const hoveredPlan = ref(null)
+
+function isHighlighted(plan) {
+  return hoveredPlan.value ? plan.code === hoveredPlan.value : plan.code === 'monthly'
+}
 
 let pollTimer = null
 
